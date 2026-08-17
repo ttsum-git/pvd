@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>PVD Retirement Calculator</title>
+
+
+<style>
+
+body {
+
+ font-family: Arial, sans-serif;
+
+ max-width: 700px;
+
+ margin: auto;
+
+ padding: 20px;
+
+ background: #f5f7fa;
+
+}
+
+
+.container {
+
+ background: white;
+
+ padding: 25px;
+
+ border-radius: 10px;
+
+ box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+}
+
+
+h2 {
+
+ color: #0066cc;
+
+}
+
+
+label {
+
+ display: block;
+
+ margin-top: 12px;
+
+ font-weight: bold;
+
+}
+
+
+input {
+
+ width: 100%;
+
+ padding: 8px;
+
+ margin-top: 4px;
+
+}
+
+
+button {
+
+ margin-top: 20px;
+
+ width: 100%;
+
+ padding: 12px;
+
+ background: #0066cc;
+
+ color: white;
+
+ border: none;
+
+ border-radius: 5px;
+
+ cursor: pointer;
+
+}
+
+
+button:hover {
+
+ background: #0052a3;
+
+}
+
+
+.result {
+
+ margin-top: 20px;
+
+ padding: 15px;
+
+ background: #eaf5ff;
+
+ border-radius: 8px;
+
+ font-size: 20px;
+
+}
+
+</style>
+
+
+</head>
+
+<body>
+
+
+<div class="container">
+
+
+<h2>เครื่องคำนวณเงินเกษียณ (PVD)</h2>
+
+
+<label>อายุปัจจุบัน</label>
+
+<input type="number" id="age" value="35">
+
+
+<label>อายุเกษียณ</label>
+
+<input type="number" id="retire" value="60">
+
+
+<label>เงินใน PVD ปัจจุบัน (บาท)</label>
+
+<input type="number" id="currentPVD" value="500000">
+
+
+<label>เงินสะสมต่อเดือน (บาท)</label>
+
+<input type="number" id="monthlySaving" value="5000">
+
+
+<label>ผลตอบแทนเฉลี่ยต่อปี (%)</label>
+
+<input type="number" id="returnRate" value="5">
+
+
+<button onclick="calculate()">คำนวณ</button>
+
+
+<div class="result" id="result"></div>
+
+
+</div>
+
+
+<script>
+
+
+function calculate(){
+
+
+let age = Number(document.getElementById('age').value);
+
+let retire = Number(document.getElementById('retire').value);
+
+let currentPVD = Number(document.getElementById('currentPVD').value);
+
+let monthlySaving = Number(document.getElementById('monthlySaving').value);
+
+let returnRate = Number(document.getElementById('returnRate').value) / 100;
+
+
+let years = retire - age;
+
+let balance = currentPVD;
+
+
+for(let y=1; y<=years; y++){
+
+ balance = balance * (1 + returnRate);
+
+ balance += monthlySaving * 12;
+
+}
+
+
+document.getElementById('result').innerHTML =
+
+"เงินสะสมประมาณ ณ อายุ " +
+
+retire +
+
+" ปี = <b>" +
+
+balance.toLocaleString('th-TH',{maximumFractionDigits:0}) +
+
+" บาท</b>";
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
